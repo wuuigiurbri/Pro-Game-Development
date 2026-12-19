@@ -1,0 +1,43 @@
+import pygame
+
+pygame.init()
+
+WIDTH= 500
+HEIGHT= 500
+
+screen= pygame.display.set_mode((WIDTH,HEIGHT))
+
+class Circle:
+    def __init__(self,x,y,r,color):
+        self.x= x
+        self.y= y
+        self.r= r
+        self.color= color
+        self.screen= screen
+        self.cor= (self.x,self.y)
+
+    def draw(self):
+        pygame.draw.circle(self.screen, self.color ,self.cor, self.r)
+
+    def grow(self,g):
+        self.r= self.r + g
+        self.draw_circle = pygame.draw.circle(self.screen,self.color,self.cor, self.r)
+
+rc= Circle(250,250,50, "red")
+
+
+
+while True:
+    screen.fill("white")
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+        elif event.type== pygame.MOUSEBUTTONDOWN:
+            screen.fill("grey")
+            rc.draw()
+            pygame.display.update()
+        elif event.type== pygame.MOUSEBUTTONUP:
+            screen.fill("skyblue")
+            rc.grow(20)
+    rc.draw()
+    pygame.display.update()
